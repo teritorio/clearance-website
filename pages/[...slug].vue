@@ -73,23 +73,33 @@ useHead({
   ],
 })
 
-useSchemaOrg([
-  defineBreadcrumb({
-    itemListElement: computed(() => {
-      const items: Array<{ name: string, item: string }> = [
-        { name: 'Clearance', item: `/${locale.value}` },
-      ]
-      if (isDocsPage.value) {
-        const parts = slug.value
-        if (sectionIndex.value?.title)
-          items.push({ name: sectionIndex.value.title, item: `/${locale.value}/${parts[0]}` })
-        if (parts.length >= 2 && page.value?.title)
-          items.push({ name: page.value.title, item: `/${locale.value}/${parts.join('/')}` })
-      }
-      return items
-    }),
-  }),
-])
+// Manual JSON-LD injection — SSG-safe (nuxt-schema-org v4 injects client-side only)
+const breadcrumbItems = computed(() => {
+  const items: Array<{ '@type': string, 'position': number, 'name': string, 'item': string }> = [
+    { '@type': 'ListItem', 'position': 1, 'name': 'Clearance', 'item': `/${locale.value}` },
+  ]
+  if (isDocsPage.value) {
+    const parts = slug.value
+    if (sectionIndex.value?.title)
+      items.push({ '@type': 'ListItem', 'position': 2, 'name': sectionIndex.value.title, 'item': `/${locale.value}/${parts[0]}` })
+    if (parts.length >= 2 && page.value?.title)
+      items.push({ '@type': 'ListItem', 'position': items.length + 1, 'name': page.value.title, 'item': `/${locale.value}/${parts.join('/')}` })
+  }
+  return items
+})
+
+useHead(() => ({
+  script: breadcrumbItems.value.length > 1
+    ? [{
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          'itemListElement': breadcrumbItems.value,
+        }),
+      }]
+    : [],
+}))
 
 definePageMeta({
   layout: false,

@@ -31,14 +31,7 @@ export default defineNuxtConfig({
     trailingSlash: false,
   },
 
-  schemaOrg: {
-    identity: {
-      type: 'Organization',
-      name: 'Teritorio',
-      url: 'https://teritorio.fr',
-      logo: 'https://www.teritorio.fr/wp-content/themes/teritorio/assets/images/favicon/favicon-194x194.png',
-    },
-  },
+  schemaOrg: false,
 
   robots: {
     groups: [
@@ -117,12 +110,6 @@ export default defineNuxtConfig({
 
   colorMode: {
     preference: 'light',
-  },
-
-  vite: {
-    optimizeDeps: {
-      exclude: ['@tiptap/core', '@tiptap/pm', '@tiptap/extension-list'],
-    },
   },
 
   compatibilityDate: '2025-03-24',

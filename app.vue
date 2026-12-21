@@ -17,17 +17,24 @@ useHead({
   ],
 })
 
-useSchemaOrg([
-  defineSoftwareApp({
-    name: 'Clearance',
-    operatingSystem: 'Any',
-    applicationCategory: 'DeveloperApplication',
-    offers: {
-      price: '0',
-      priceCurrency: 'EUR',
-    },
-  }),
-])
+// Manual JSON-LD injection — SSG-safe (nuxt-schema-org v4 injects client-side only)
+useHead(() => ({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      'name': 'Clearance',
+      'operatingSystem': 'Any',
+      'applicationCategory': 'DeveloperApplication',
+      'offers': {
+        '@type': 'Offer',
+        'price': '0',
+        'priceCurrency': 'EUR',
+      },
+    }),
+  }],
+}))
 </script>
 
 <template>

@@ -20,20 +20,23 @@ const faqItems = computed(() => {
   return Array.isArray(raw) ? raw as { question: string, answer: string }[] : []
 })
 
-useSchemaOrg([
-  defineWebPage(),
-  {
-    '@type': 'FAQPage',
-    'mainEntity': faqItems.value.map(item => ({
-      '@type': 'Question',
-      'name': item.question,
-      'acceptedAnswer': {
-        '@type': 'Answer',
-        'text': item.answer,
-      },
-    })),
-  },
-])
+// Manual JSON-LD injection — SSG-safe (nuxt-schema-org v4 injects client-side only)
+useHead(() => ({
+  script: faqItems.value.length > 0
+    ? [{
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          'mainEntity': faqItems.value.map(item => ({
+            '@type': 'Question',
+            'name': item.question,
+            'acceptedAnswer': { '@type': 'Answer', 'text': item.answer },
+          })),
+        }),
+      }]
+    : [],
+}))
 </script>
 
 <template>
