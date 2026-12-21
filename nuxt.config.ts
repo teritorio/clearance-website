@@ -65,9 +65,8 @@ export default defineNuxtConfig({
 
   i18n: {
     baseUrl: 'https://clearance.teritorio.xyz',
-    strategy: 'prefix',
+    strategy: 'prefix_and_default',
     defaultLocale: 'fr',
-    rootRedirect: 'fr',
     langDir: 'locales',
     locales: [
       { code: 'en', name: 'English', language: 'en-US', file: 'en.ts' },
@@ -87,18 +86,32 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      routes: ['fr', 'en', 'es'].flatMap(locale => [
-        `/${locale}`,
-        `/${locale}/contact`,
-        `/${locale}/news`,
-        `/${locale}/how-it-works`,
-        `/${locale}/how-it-works/replication`,
-        `/${locale}/how-it-works/locha`,
-        `/${locale}/how-it-works/semantic`,
-        `/${locale}/how-it-works/rules`,
-        `/${locale}/how-it-works/feedback-loop`,
-        `/${locale}/how-it-works/roadmap`,
-      ]),
+      routes: [
+        // Root routes for default locale (prefix_and_default strategy)
+        '/',
+        '/contact',
+        '/news',
+        '/how-it-works',
+        '/how-it-works/replication',
+        '/how-it-works/locha',
+        '/how-it-works/semantic',
+        '/how-it-works/rules',
+        '/how-it-works/feedback-loop',
+        '/how-it-works/roadmap',
+        // Prefixed routes for all locales
+        ...(['fr', 'en', 'es'].flatMap(locale => [
+          `/${locale}`,
+          `/${locale}/contact`,
+          `/${locale}/news`,
+          `/${locale}/how-it-works`,
+          `/${locale}/how-it-works/replication`,
+          `/${locale}/how-it-works/locha`,
+          `/${locale}/how-it-works/semantic`,
+          `/${locale}/how-it-works/rules`,
+          `/${locale}/how-it-works/feedback-loop`,
+          `/${locale}/how-it-works/roadmap`,
+        ])),
+      ],
     },
   },
 
