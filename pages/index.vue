@@ -20,7 +20,7 @@ const faqItems = computed(() => {
   return Array.isArray(raw) ? raw as { question: string, answer: string }[] : []
 })
 
-// Manual JSON-LD injection — SSG-safe (nuxt-schema-org v4 injects client-side only)
+// Manual JSON-LD injection — useSchemaOrg() composable is not executed during SSG prerender
 useHead(() => ({
   script: faqItems.value.length > 0
     ? [{

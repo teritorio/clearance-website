@@ -17,7 +17,7 @@ useHead({
   ],
 })
 
-// Manual JSON-LD injection — SSG-safe (nuxt-schema-org v4 injects client-side only)
+// Manual JSON-LD injection — useSchemaOrg() composable is not executed during SSG prerender
 useHead(() => ({
   script: [{
     type: 'application/ld+json',
